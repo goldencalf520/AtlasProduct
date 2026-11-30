@@ -192,10 +192,6 @@ function catsOf(p) {
   const list = arr.map((v) => String(v || '').trim()).filter(Boolean);
   return list.length ? list : ['未分类'];
 }
-function catLabel(p) {
-  const list = catsOf(p);
-  return list.length > 1 ? `${list[0]} +${list.length - 1}` : list[0];
-}
 function catTags(p) {
   return catsOf(p).map((c) => `<a class="tag tag-brand" href="/app.html?category=${encodeURIComponent(c)}">${esc(c)}</a>`).join('');
 }
@@ -203,7 +199,7 @@ function catTags(p) {
 function coverStyle(p) {
   const [c1, c2] = catColors(p.category);
   if (p.cover) {
-    return `--c1:${c1};--c2:${c2};background-color:${c1};background-image:linear-gradient(180deg,rgba(8,8,12,.15),rgba(8,8,12,.55)),url('${esc(p.cover)}');background-size:cover;background-position:center;`;
+    return `--c1:${c1};--c2:${c2};background-color:${c1};background-image:linear-gradient(180deg,rgba(8,8,12,.04),rgba(8,8,12,.42)),url('${esc(p.cover)}');background-size:cover;background-position:center;`;
   }
   return `--c1:${c1};--c2:${c2};`;
 }
@@ -222,7 +218,10 @@ function cardHTML(p, i = 0) {
   <article class="p-card" data-id="${p.id}" style="--d:${Math.min(i * 40, 320)}ms">
     <div class="p-cover ${p.cover ? 'has-img' : ''}" style="${coverStyle(p)}">
       <span class="p-mono">${esc(monogram(p.name))}</span>
-      ${p.featured ? `<span class="p-badge star">${icon('star')}精选</span>` : `<span class="p-badge" title="${esc(catsOf(p).join('、'))}">${esc(catLabel(p))}</span>`}
+      <div class="p-badges">
+        ${p.featured ? `<span class="p-badge star">${icon('star')}精选</span>` : ''}
+        ${catsOf(p).map((c) => `<span class="p-badge">${esc(c)}</span>`).join('')}
+      </div>
       <div class="p-actions">
         <button class="btn-icon" data-act="open" title="打开线上站点">${icon('external')}</button>
         <button class="btn-icon" data-act="edit" title="编辑">${icon('edit')}</button>

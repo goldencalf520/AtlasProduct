@@ -697,14 +697,22 @@ h2.section-title {
   -webkit-mask-image: linear-gradient(180deg, #000, transparent 80%);
 }
 .p-cover.has-img { background-size: cover; background-position: center; }
+/* 有真实截图时：去掉放射光斑与大字母水印，仅保留轻微暗角 */
+.p-cover.has-img::before { display: none; }
+.p-cover.has-img::after { opacity: 0.16; }
+.p-cover.has-img .p-mono { display: none; }
 .p-mono {
   position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
   font-size: 64px; font-weight: 700; line-height: 1;
   color: rgba(255, 255, 255, 0.17); letter-spacing: -0.05em;
   font-family: var(--font); user-select: none;
 }
+.p-badges {
+  position: absolute; top: 10px; left: 10px; right: 50px;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start;
+  z-index: 2;
+}
 .p-badge {
-  position: absolute; top: 10px; left: 10px;
   display: inline-flex; align-items: center; gap: 5px;
   white-space: nowrap;
   height: 22px; padding: 0 8px; border-radius: 6px;
@@ -985,12 +993,12 @@ table.ptable { width: 100%; border-collapse: collapse; font-size: 13px; }
 }
 .preview-fallback.show { display: flex; }
 /* 站点禁止嵌入时，用整页截图作为预览底板 */
-.preview-fallback.has-shot { background: #0b0b10; }
+.preview-fallback.has-shot { background: #0b0b10; justify-content: flex-end; padding: 0 26px 22px; gap: 8px; }
 .preview-fallback .fallback-shot { position: absolute; inset: 0; display: block; }
-.preview-fallback .fallback-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; opacity: .6; }
+.preview-fallback .fallback-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; opacity: .95; }
 .preview-fallback.has-shot::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(9,9,13,.08) 0%, rgba(9,9,13,.55) 55%, rgba(9,9,13,.96) 100%);
+  background: linear-gradient(180deg, rgba(9,9,13,.02) 0%, rgba(9,9,13,.30) 42%, rgba(9,9,13,.94) 100%);
 }
 .preview-fallback > :not(.fallback-shot) { position: relative; z-index: 2; }
 .hint-inline { color: var(--muted); font-weight: 400; font-size: 11px; margin-left: 4px; }
