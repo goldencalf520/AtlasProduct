@@ -247,8 +247,7 @@ async function initStore() {
     } catch (e) {
       console.warn('[store] 远程读取失败，使用种子数据：', e.message);
     }
-    setProducts((await readSeedData()) || seedData());
-    setCategories([]);
+    await loadSeed();
     await persist();
     return;
   }
@@ -260,20 +259,27 @@ async function initStore() {
     setProducts(parsed.products);
     setCategories(parsed.categories);
   } catch {
-    setProducts((await readSeedData()) || seedData());
-    setCategories([]);
+    await loadSeed();
     await persist();
   }
 }
 
-/* 只读运行环境下优先复用随包分发的示例数据 */
+/* 只读运行环境下优先复用随包分发的数据，连声明式分类一起带上
+   （只取 products 会导致 Vercel 这类只读环境的空分类全部丢失） */
 async function readSeedData() {
   try {
     const parsed = JSON.parse(await fsp.readFile(BUNDLED_DATA_FILE, 'utf8'));
-    return Array.isArray(parsed.products) && parsed.products.length ? parsed.products : null;
+    if (!Array.isArray(parsed.products) || !parsed.products.length) return null;
+    return { products: parsed.products, categories: parsed.categories };
   } catch {
     return null;
   }
+}
+
+async function loadSeed() {
+  const seed = (await readSeedData()) || { products: seedData(), categories: [] };
+  setProducts(seed.products);
+  setCategories(seed.categories);
 }
 
 function persist() {
