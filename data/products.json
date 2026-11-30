@@ -1,6 +1,38 @@
 {
   "products": [
     {
+      "id": "p_46f872e5cd3e",
+      "name": "GoldenCalf · 金牛工具库",
+      "tagline": "分享真正好用的工具与资源",
+      "description": "个人工具库，精选 AI、效率办公、设计创意、开发编程、在线资源五类好物（ChatGPT、Notion、Claude、Remove.bg、Figma、Raycast、Vercel 等），每个附上手测评与教程，另设薅羊毛福利与最新文章栏目。",
+      "demoUrl": "https://goldencalf.vercel.app/",
+      "repoUrl": "",
+      "isPrivate": false,
+      "category": "个人IP",
+      "categories": [
+        "个人IP"
+      ],
+      "tags": [
+        "工具库",
+        "个人IP",
+        "内容站点"
+      ],
+      "tech": [
+        "Web"
+      ],
+      "status": "live",
+      "cover": "/covers/goldencalf.jpg",
+      "icon": "",
+      "featured": false,
+      "notes": "",
+      "stars": null,
+      "forks": null,
+      "language": "",
+      "repoPushedAt": "",
+      "createdAt": "2026-11-30T13:58:20.165Z",
+      "updatedAt": "2026-11-30T13:58:20.165Z"
+    },
+    {
       "id": "p_5db8c660b8fe",
       "tagline": "东方全人身心养护，以自然为医、以雅道为修",
       "description": "顺天时、养气血、平情绪、定心神、复本源五步养护体系，配禅茶疗愈、古法香道、五音音疗、山林自然疗愈、导引动静养生、静心雅修六大支柱。含节气茶叙、五行合香、颂钵共振三类核心体验，以及丽江 7 日深度焕活之旅与年度私人身心托管服务。",
