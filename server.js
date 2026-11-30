@@ -41,7 +41,8 @@ app.use(express.static(PUBLIC_DIR, { extensions: ['html'] }));
 /* ------------------------------------------------------------------ */
 /* 存储层：单文件 JSON，串行写入避免并发覆盖                            */
 /* ------------------------------------------------------------------ */
-let store = { products: [] };
+/* categories 为「声明式分类」：即使暂时没有产品也保留，供后续补项目 */
+let store = { products: [], categories: [] };
 let writeChain = Promise.resolve();
 
 /* 远程存储层：仅在配置了 Upstash 变量时启用（Serverless 环境，无本地磁盘不能持久化）
@@ -224,6 +225,15 @@ function setProducts(list) {
   });
 }
 
+/* 声明式分类：去空、去重、限制数量，与产品派生的分类合并展示 */
+function setCategories(list) {
+  store.categories = (Array.isArray(list) ? list : [])
+    .map((s) => String(s || '').trim())
+    .filter(Boolean)
+    .filter((s, i, arr) => arr.indexOf(s) === i)
+    .slice(0, 40);
+}
+
 async function initStore() {
   if (useRemote) {
     try {
@@ -231,12 +241,14 @@ async function initStore() {
       if (raw) {
         const parsed = JSON.parse(raw);
         setProducts(parsed.products);
+        setCategories(parsed.categories);
         return;
       }
     } catch (e) {
       console.warn('[store] 远程读取失败，使用种子数据：', e.message);
     }
     setProducts((await readSeedData()) || seedData());
+    setCategories([]);
     await persist();
     return;
   }
@@ -246,8 +258,10 @@ async function initStore() {
     const raw = await fsp.readFile(DATA_FILE, 'utf8');
     const parsed = JSON.parse(raw);
     setProducts(parsed.products);
+    setCategories(parsed.categories);
   } catch {
     setProducts((await readSeedData()) || seedData());
+    setCategories([]);
     await persist();
   }
 }
@@ -668,6 +682,26 @@ app.delete('/api/products/:id', async (req, res) => {
   res.json({ ok: true, id: removed.id });
 });
 
+/* 声明式分类管理：可以先建空分类，等有产品了再挂进去 */
+app.post('/api/categories', (req, res) => {
+  const name = String((req.body && req.body.name) || '').trim();
+  if (!name) return res.status(400).json({ error: '分类名不能为空' });
+  if (name.length > 30) return res.status(400).json({ error: '分类名过长（≤30 字）' });
+  if (!store.categories.includes(name)) {
+    setCategories([...store.categories, name]);
+    persist();
+  }
+  res.json({ ok: true, categories: buildStats().categories });
+});
+
+app.delete('/api/categories', (req, res) => {
+  const name = String((req.query && req.query.name) || (req.body && req.body.name) || '').trim();
+  if (!name) return res.status(400).json({ error: '分类名不能为空' });
+  setCategories(store.categories.filter((c) => c !== name));
+  persist();
+  res.json({ ok: true, categories: buildStats().categories });
+});
+
 app.get('/api/stats', (req, res) => res.json(buildStats()));
 
 app.get('/api/health', (req, res) => {
@@ -700,11 +734,17 @@ function buildStats() {
     (p.tech || []).forEach((t) => techSet.add(t));
     stars += p.stars || 0;
   });
+  /* 声明式分类与产品派生分类合并：有声明的分类即使 0 条也保留 */
+  store.categories.forEach((c) => {
+    if (!catMap[c]) catMap[c] = 0;
+  });
   return {
     total: list.length,
     live: list.filter((p) => p.status === 'live').length,
     featured: list.filter((p) => p.featured).length,
-    categories: Object.entries(catMap).sort((a, b) => b[1] - a[1]).map(([name, count]) => ({ name, count })),
+    categories: Object.entries(catMap)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN'))
+      .map(([name, count]) => ({ name, count })),
     techCount: techSet.size,
     stars,
     tags: [...new Set(list.flatMap((p) => p.tags || []))].slice(0, 40),

@@ -62,7 +62,7 @@
 
     $('#sb-cats').innerHTML = stats.categories
       .map(
-        (c) => `<button class="sb-item ${state.category === c.name ? 'active' : ''}" data-cat="${esc(c.name)}">
+        (c) => `<button class="sb-item ${state.category === c.name ? 'active' : ''} ${c.count ? '' : 'is-empty'}" data-cat="${esc(c.name)}" title="${c.count ? '' : '暂无项目'}">
           <span style="width:8px;height:8px;border-radius:3px;flex:none;background:linear-gradient(135deg,${catColors(c.name).join(',')})"></span>
           <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</span>
           <span class="sb-count">${c.count}</span>
@@ -136,7 +136,11 @@
 
     if (!products.length) {
       const isFiltered = state.q || state.category || state.tag || state.status || state.featured;
-      els.view.innerHTML = isFiltered
+      /* 只是单独点了某个分类时，说明该分类还没收录产品，而不是搜索没搜到 */
+      const onlyCategory = state.category && !state.q && !state.tag && !state.status && !state.featured;
+      els.view.innerHTML = onlyCategory
+        ? emptyHTML(`「${state.category}」还没有收录产品`, '分类先留着位置，有作品了随时挂进来。', true)
+        : isFiltered
         ? emptyHTML('没有匹配的产品', '换个关键词，或者清空筛选条件再看看。', false)
         : emptyHTML('产品库还是空的', '把第一个作品放进来吧——粘贴部署链接，剩下的交给自动抓取。');
       if (isFiltered) {

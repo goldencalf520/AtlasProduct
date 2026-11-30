@@ -319,6 +319,213 @@
       "categories": [
         "DEMO"
       ]
+    },
+    {
+      "id": "p_5ac6c677cb17",
+      "name": "空头信号监控 · Short Signal",
+      "tagline": "多策略共振的加密货币做空信号雷达",
+      "description": "多策略共振 + 左侧做空信号的监控台：同时跟踪艾略特波浪下跌浪、缠论卖点、Vegas 隧道做空、威科夫派发、价格行为学、波动率压缩跌破、多杀多、动量轮动、去杠杆回落等 13 类做空策略，对 23 个币种按信号数量加权排序，给出共振数量、24h 涨跌幅与风险等级，并附代币研究入口。",
+      "demoUrl": "https://short-signal-monitor.vercel.app/",
+      "repoUrl": "",
+      "isPrivate": false,
+      "category": "金融投资",
+      "categories": [
+        "金融投资"
+      ],
+      "tags": [
+        "做空策略",
+        "信号监控",
+        "加密货币"
+      ],
+      "tech": [
+        "Web"
+      ],
+      "status": "live",
+      "cover": "/covers/short-signal-monitor.jpg",
+      "icon": "",
+      "featured": false,
+      "notes": "",
+      "stars": null,
+      "forks": null,
+      "language": "",
+      "repoPushedAt": "",
+      "createdAt": "2026-11-30T16:17:38.076Z",
+      "updatedAt": "2026-11-30T16:17:38.076Z"
+    },
+    {
+      "id": "p_229c94113d16",
+      "name": "多头信号监控 · Long Signal",
+      "tagline": "做多方向的多策略共振信号台（需访问口令）",
+      "description": "与空头信号监控同源的多头信号台：覆盖艾略特波浪、缠论、Vegas 隧道、威科夫、价格行为学、波动率压缩、轧空、动量轮动、去杠杆反弹、板块轮动、超跌反弹与代币研究。站点设有访问口令，验证通过后该设备 24 小时内免重复输入。",
+      "demoUrl": "https://long-signal-monitor.vercel.app/",
+      "repoUrl": "",
+      "isPrivate": false,
+      "category": "金融投资",
+      "categories": [
+        "金融投资"
+      ],
+      "tags": [
+        "做多策略",
+        "信号监控",
+        "口令访问"
+      ],
+      "tech": [
+        "Web"
+      ],
+      "status": "live",
+      "cover": "/covers/long-signal-monitor.jpg",
+      "icon": "",
+      "featured": false,
+      "notes": "需访问口令，封面停在验证页",
+      "stars": null,
+      "forks": null,
+      "language": "",
+      "repoPushedAt": "",
+      "createdAt": "2026-11-30T16:17:38.076Z",
+      "updatedAt": "2026-11-30T16:17:38.076Z"
+    },
+    {
+      "id": "p_ba1d7c6a42da",
+      "name": "MEME 信号监控",
+      "tagline": "PONS / BNB 链 Meme / VVV 三组行情与历史推送归档",
+      "description": "MEME 币监控概览：分 PONS / Robinhood Chain、BNB 链 Meme（four.meme 生态）、VVV 三组监控，展示最新行情快照（市值、24h 成交量、24h 涨跌幅）、累计归档统计（推送条数、触发信号、写档率）以及每次推送的历史行情与分析文档。",
+      "demoUrl": "https://meme-signal-monitor.vercel.app/",
+      "repoUrl": "",
+      "isPrivate": false,
+      "category": "金融投资",
+      "categories": [
+        "金融投资"
+      ],
+      "tags": [
+        "MEME",
+        "行情监控",
+        "历史归档"
+      ],
+      "tech": [
+        "Web"
+      ],
+      "status": "live",
+      "cover": "/covers/meme-signal-monitor.jpg",
+      "icon": "",
+      "featured": false,
+      "notes": "",
+      "stars": null,
+      "forks": null,
+      "language": "",
+      "repoPushedAt": "",
+      "createdAt": "2026-11-30T16:17:38.076Z",
+      "updatedAt": "2026-11-30T16:17:38.076Z"
+    },
+    {
+      "id": "p_8ab57b539b51",
+      "name": "网格模拟器 · TradeSim",
+      "tagline": "基于真实历史行情的网格策略回测",
+      "description": "网格策略回测模拟器：基于 Binance 真实历史 K 线与资金费率，对比现货网格、合约网格与一次性买入持有的收益表现，支持网格数量、区间、杠杆、资金量等参数自定义，以及 K 线区间回放与收益率对比曲线。",
+      "demoUrl": "https://trade-simulator-pearl.vercel.app/",
+      "repoUrl": "",
+      "isPrivate": false,
+      "category": "金融投资",
+      "categories": [
+        "金融投资"
+      ],
+      "tags": [
+        "网格交易",
+        "策略回测",
+        "加密货币"
+      ],
+      "tech": [
+        "Web"
+      ],
+      "status": "live",
+      "cover": "/covers/trade-simulator-pearl.jpg",
+      "icon": "",
+      "featured": false,
+      "notes": "",
+      "stars": null,
+      "forks": null,
+      "language": "",
+      "repoPushedAt": "",
+      "createdAt": "2026-11-30T16:17:38.076Z",
+      "updatedAt": "2026-11-30T16:17:38.076Z"
+    },
+    {
+      "id": "p_f2af485da596",
+      "name": "多智能体研究报告 · TradingAgents",
+      "tagline": "AI 多智能体产出的美股与加密研究报告归档",
+      "description": "TradingAgents 多智能体生成的研究报告归档：按标的聚合情绪、技术面、基本面、宏观经济、新闻舆情与多空辩论等维度，标注看多 / 看空 / 中性结论，支持按日、按月浏览，并按标的汇总报告数量与最新结论。",
+      "demoUrl": "https://trading-agent-report.vercel.app/",
+      "repoUrl": "",
+      "isPrivate": false,
+      "category": "金融投资",
+      "categories": [
+        "金融投资"
+      ],
+      "tags": [
+        "研究报告",
+        "AI Agent",
+        "美股加密"
+      ],
+      "tech": [
+        "Web"
+      ],
+      "status": "live",
+      "cover": "/covers/trading-agent-report.jpg",
+      "icon": "",
+      "featured": false,
+      "notes": "",
+      "stars": null,
+      "forks": null,
+      "language": "",
+      "repoPushedAt": "",
+      "createdAt": "2026-11-30T16:17:38.076Z",
+      "updatedAt": "2026-11-30T16:17:38.076Z"
+    },
+    {
+      "id": "p_7fa4f51c30a1",
+      "name": "AIcode · 多模型 AI Agent 桌面客户端",
+      "tagline": "把 AI Agent 装进桌面，多模型随意切换",
+      "description": "AIcode 是一款多模型 AI Agent 桌面客户端，支持 macOS 与 Windows（Apple Silicon、Intel、64-bit exe），凭邀请码登录即用，提供日卡 / 周卡 / 月卡 / 年卡 / 终身卡。官网含下载入口、功能说明、邀请码入口与使用说明，安装包由 GitHub Actions 自动构建并发布。",
+      "demoUrl": "https://aicode-landpage.vercel.app/",
+      "repoUrl": "",
+      "isPrivate": false,
+      "category": "AI产品",
+      "categories": [
+        "AI产品"
+      ],
+      "tags": [
+        "AI Agent",
+        "桌面客户端",
+        "多模型"
+      ],
+      "tech": [
+        "Desktop",
+        "Web"
+      ],
+      "status": "live",
+      "cover": "/covers/aicode-landpage.jpg",
+      "icon": "",
+      "featured": false,
+      "notes": "",
+      "stars": null,
+      "forks": null,
+      "language": "",
+      "repoPushedAt": "",
+      "createdAt": "2026-11-30T16:17:38.076Z",
+      "updatedAt": "2026-11-30T16:17:38.076Z"
     }
+  ],
+  "categories": [
+    "个人IP",
+    "FDE产品",
+    "小程序",
+    "客户关系",
+    "教育培训",
+    "金融投资",
+    "AI产品",
+    "桌面软件",
+    "安卓APP",
+    "逆向破甲",
+    "运维基建",
+    "DEMO"
   ]
 }

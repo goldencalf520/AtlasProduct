@@ -576,6 +576,9 @@ h2.section-title {
 }
 .sb-item svg { width: 16px; height: 16px; flex: none; opacity: 0.8; }
 .sb-item:hover { background: rgba(255, 255, 255, 0.045); color: #e2e2ea; }
+.sb-item.is-empty { opacity: 0.55; }
+.sb-item.is-empty .sb-count { color: #6d6d7a; }
+.sb-item.is-empty:hover { opacity: 0.85; }
 .sb-item.active {
   background: rgba(124, 92, 255, 0.12);
   border-color: rgba(124, 92, 255, 0.22);
