@@ -67,7 +67,7 @@
       </div>
       <div class="dh-meta">
         <span class="status ${st.cls}">${st.label}</span>
-        <a class="tag tag-brand" href="/app.html?category=${encodeURIComponent(p.category || '')}">${esc(p.category || '未分类')}</a>
+        ${catTags(p)}
         ${tags}
         ${tech}
       </div>
@@ -85,10 +85,10 @@
           <div class="preview-shell">
             <div class="preview-loading" id="preview-loading"><span class="spinner"></span>正在加载线上页面…</div>
             <iframe id="preview-frame" src="${esc(p.demoUrl)}" title="${esc(p.name)} 在线预览" referrerpolicy="no-referrer" loading="lazy" allow="fullscreen"></iframe>
-            <div class="preview-fallback" id="preview-fallback">
-              <div class="empty-icon" style="margin-bottom:4px">${icon('eye')}</div>
+            <div class="preview-fallback ${p.cover ? 'has-shot' : ''}" id="preview-fallback">
+              ${p.cover ? `<a class="fallback-shot" href="${esc(p.demoUrl)}" target="_blank" rel="noopener"><img src="${esc(p.cover)}" alt="${esc(p.name)} 站点截图" loading="lazy"></a>` : `<div class="empty-icon" style="margin-bottom:4px">${icon('eye')}</div>`}
               <h4>这个站点不允许被嵌入预览</h4>
-              <p>目标页面设置了 X-Frame-Options 或 CSP 限制，浏览器拒绝在 iframe 中显示它。直接打开新窗口即可正常访问。</p>
+              <p>目标页面设置了 X-Frame-Options 或 CSP 限制，浏览器拒绝在 iframe 中显示它。${p.cover ? '上面是该站点的整页截图，点开可查看大图。' : '直接打开新窗口即可正常访问。'}</p>
               <div class="url">${esc(host)}</div>
               <a class="btn btn-sm btn-primary" href="${esc(p.demoUrl)}" target="_blank" rel="noopener">${icon('external')} 在新窗口打开</a>
             </div>
@@ -137,7 +137,7 @@
           <div class="panel-head">${icon('box')} 详情</div>
           <div class="panel-body">
             <dl class="kv">
-              <dt>分类</dt><dd>${esc(p.category || '未分类')}</dd>
+              <dt>分类</dt><dd>${esc(catsOf(p).join(' · '))}</dd>
               <dt>状态</dt><dd>${st.label}</dd>
               <dt>技术栈</dt><dd>${(p.tech || []).join(' · ') || '—'}</dd>
               <dt>仓库</dt><dd>${hasRepo ? (p.isPrivate ? '私有仓库' : '公开仓库') : '未关联'}</dd>

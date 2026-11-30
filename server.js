@@ -216,19 +216,27 @@ async function resolveStorage() {
   throw new Error('没有可写的数据目录');
 }
 
+/* 载入时统一规格：补全 categories，category 恒为第一个分类 */
+function setProducts(list) {
+  store.products = (Array.isArray(list) ? list : []).map((p) => {
+    const cats = catsOf(p);
+    return { ...p, categories: cats, category: cats[0] };
+  });
+}
+
 async function initStore() {
   if (useRemote) {
     try {
       const raw = await remoteGet();
       if (raw) {
         const parsed = JSON.parse(raw);
-        store.products = Array.isArray(parsed.products) ? parsed.products : [];
+        setProducts(parsed.products);
         return;
       }
     } catch (e) {
       console.warn('[store] 远程读取失败，使用种子数据：', e.message);
     }
-    store.products = (await readSeedData()) || seedData();
+    setProducts((await readSeedData()) || seedData());
     await persist();
     return;
   }
@@ -237,9 +245,9 @@ async function initStore() {
   try {
     const raw = await fsp.readFile(DATA_FILE, 'utf8');
     const parsed = JSON.parse(raw);
-    store.products = Array.isArray(parsed.products) ? parsed.products : [];
+    setProducts(parsed.products);
   } catch {
-    store.products = (await readSeedData()) || seedData();
+    setProducts((await readSeedData()) || seedData());
     await persist();
   }
 }
@@ -524,7 +532,7 @@ app.get('/api/products', (req, res) => {
         .includes(kw)
     );
   }
-  if (category) list = list.filter((p) => p.category === category);
+  if (category) list = list.filter((p) => catsOf(p).includes(category));
   if (tag) list = list.filter((p) => (p.tags || []).includes(tag));
   if (status) list = list.filter((p) => p.status === status);
 
@@ -560,7 +568,17 @@ function sanitize(body, base = {}) {
   if (body.demoUrl !== undefined) out.demoUrl = cleanUrl(body.demoUrl);
   if (body.repoUrl !== undefined) out.repoUrl = str(body.repoUrl, 300);
   if (body.isPrivate !== undefined) out.isPrivate = !!body.isPrivate;
-  if (body.category !== undefined) out.category = str(body.category, 30) || '未分类';
+  /* 分类支持多值：categories 数组为准，category 恒等于第一个分类，兼容旧数据与旧接口 */
+  if (body.categories !== undefined || body.category !== undefined) {
+    const raw = body.categories !== undefined ? body.categories : body.category;
+    const cats = (Array.isArray(raw) ? raw : String(raw ?? '').split(/[,，、\s]+/))
+      .map((s) => String(s).trim().slice(0, 30))
+      .filter(Boolean)
+      .filter((v, i, a) => a.indexOf(v) === i)
+      .slice(0, 6);
+    out.categories = cats.length ? cats : ['未分类'];
+    out.category = out.categories[0];
+  }
   if (body.tags !== undefined) out.tags = arr(body.tags);
   if (body.tech !== undefined) out.tech = arr(body.tech);
   if (body.status !== undefined) out.status = STATUSES.includes(body.status) ? body.status : 'live';
@@ -664,13 +682,21 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+/* 一条产品可属于多个分类；categories 缺失时回退到单值 category */
+function catsOf(p) {
+  const arr = Array.isArray(p.categories) && p.categories.length ? p.categories : [p.category || '未分类'];
+  return arr.map((s) => String(s || '').trim()).filter(Boolean);
+}
+
 function buildStats() {
   const list = store.products;
   const catMap = {};
   const techSet = new Set();
   let stars = 0;
   list.forEach((p) => {
-    catMap[p.category || '未分类'] = (catMap[p.category || '未分类'] || 0) + 1;
+    catsOf(p).forEach((c) => {
+      catMap[c] = (catMap[c] || 0) + 1;
+    });
     (p.tech || []).forEach((t) => techSet.add(t));
     stars += p.stars || 0;
   });

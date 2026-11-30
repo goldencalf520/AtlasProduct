@@ -186,6 +186,20 @@ function toast(msg, type = 'ok') {
 }
 
 /* ---------------- 卡片 / 行 / 表格渲染 ---------------- */
+/* 一条产品可属于多个分类：categories 为准，category 为兼容字段 */
+function catsOf(p) {
+  const arr = Array.isArray(p.categories) && p.categories.length ? p.categories : [p.category || '未分类'];
+  const list = arr.map((v) => String(v || '').trim()).filter(Boolean);
+  return list.length ? list : ['未分类'];
+}
+function catLabel(p) {
+  const list = catsOf(p);
+  return list.length > 1 ? `${list[0]} +${list.length - 1}` : list[0];
+}
+function catTags(p) {
+  return catsOf(p).map((c) => `<a class="tag tag-brand" href="/app.html?category=${encodeURIComponent(c)}">${esc(c)}</a>`).join('');
+}
+
 function coverStyle(p) {
   const [c1, c2] = catColors(p.category);
   if (p.cover) {
@@ -208,7 +222,7 @@ function cardHTML(p, i = 0) {
   <article class="p-card" data-id="${p.id}" style="--d:${Math.min(i * 40, 320)}ms">
     <div class="p-cover ${p.cover ? 'has-img' : ''}" style="${coverStyle(p)}">
       <span class="p-mono">${esc(monogram(p.name))}</span>
-      ${p.featured ? `<span class="p-badge star">${icon('star')}精选</span>` : `<span class="p-badge">${esc(p.category || '未分类')}</span>`}
+      ${p.featured ? `<span class="p-badge star">${icon('star')}精选</span>` : `<span class="p-badge" title="${esc(catsOf(p).join('、'))}">${esc(catLabel(p))}</span>`}
       <div class="p-actions">
         <button class="btn-icon" data-act="open" title="打开线上站点">${icon('external')}</button>
         <button class="btn-icon" data-act="edit" title="编辑">${icon('edit')}</button>
@@ -238,7 +252,7 @@ function rowHTML(p, i = 0) {
   <div class="p-row" data-id="${p.id}" style="--d:${Math.min(i * 25, 250)}ms">
     <span class="p-icon">${iconHTML(p)}</span>
     <div class="p-row-main">
-      <div class="p-row-title">${esc(p.name)}<span class="tag tag-brand">${esc(p.category || '未分类')}</span></div>
+      <div class="p-row-title">${esc(p.name)}<span class="tag tag-brand" title="${esc(catsOf(p).join('、'))}">${esc(catsOf(p).join('、'))}</span></div>
       <div class="p-row-desc">${esc(p.tagline || p.description || '暂无简介')}</div>
     </div>
     <div class="p-row-tags">${(p.tags || []).slice(0, 3).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
@@ -268,7 +282,7 @@ function tableHTML(list) {
           return `<tr data-id="${p.id}">
             <td><div class="t-name"><span class="p-icon">${iconHTML(p)}</span>${esc(p.name)}</div></td>
             <td><div class="t-tagline">${esc(p.tagline || p.description || '—')}</div></td>
-            <td><span class="tag">${esc(p.category || '未分类')}</span></td>
+            <td><span class="tag">${esc(catsOf(p).join('、'))}</span></td>
             <td><span class="status ${st.cls}">${st.label}</span></td>
             <td class="num">${fmtNum(p.stars)}</td>
             <td class="num">${esc((p.tech || []).slice(0, 2).join(' · ') || '—')}</td>

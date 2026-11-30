@@ -17,7 +17,7 @@
         "Web"
       ],
       "status": "live",
-      "cover": "",
+      "cover": "/covers/qinshu.jpg",
       "icon": "",
       "featured": false,
       "notes": "",
@@ -27,7 +27,10 @@
       "repoPushedAt": "2026-08-03T08:41:46Z",
       "name": "心源沁舒 · 自然唤醒",
       "createdAt": "2026-11-30T13:21:49.770Z",
-      "updatedAt": "2026-11-30T13:21:49.770Z"
+      "updatedAt": "2026-11-30T13:21:49.770Z",
+      "categories": [
+        "FDE产品"
+      ]
     },
     {
       "id": "p_ed493546e57f",
@@ -46,7 +49,7 @@
         "Web"
       ],
       "status": "live",
-      "cover": "",
+      "cover": "/covers/yundachadaoyuan.jpg",
       "icon": "",
       "featured": false,
       "notes": "",
@@ -56,7 +59,10 @@
       "repoPushedAt": "2026-11-30T11:53:41Z",
       "name": "云大茶道院 · Tea & Being",
       "createdAt": "2026-11-30T13:20:49.770Z",
-      "updatedAt": "2026-11-30T13:20:49.770Z"
+      "updatedAt": "2026-11-30T13:20:49.770Z",
+      "categories": [
+        "FDE产品"
+      ]
     },
     {
       "id": "p_c59a1bc92821",
@@ -75,7 +81,7 @@
         "Web"
       ],
       "status": "live",
-      "cover": "",
+      "cover": "/covers/tai-chi-pine.jpg",
       "icon": "",
       "featured": false,
       "notes": "",
@@ -85,7 +91,10 @@
       "repoPushedAt": "2026-11-30T13:20:37Z",
       "name": "太极瑜伽松身功",
       "createdAt": "2026-11-30T13:19:49.770Z",
-      "updatedAt": "2026-11-30T13:19:49.770Z"
+      "updatedAt": "2026-11-30T13:19:49.770Z",
+      "categories": [
+        "FDE产品"
+      ]
     },
     {
       "id": "p_aff373e4f44f",
@@ -104,7 +113,7 @@
         "Web"
       ],
       "status": "live",
-      "cover": "",
+      "cover": "/covers/shiliuzi.jpg",
       "icon": "",
       "featured": false,
       "notes": "",
@@ -114,7 +123,11 @@
       "repoPushedAt": "2026-09-30T17:20:40Z",
       "name": "石榴籽 · 全国产业资源对接平台",
       "createdAt": "2026-11-30T11:13:55.538Z",
-      "updatedAt": "2026-11-30T13:18:49.770Z"
+      "updatedAt": "2026-11-30T13:18:49.770Z",
+      "categories": [
+        "FDE产品",
+        "小程序"
+      ]
     },
     {
       "id": "p_58358491bc97",
@@ -133,7 +146,7 @@
         "Web"
       ],
       "status": "live",
-      "cover": "",
+      "cover": "/covers/manage-customer.jpg",
       "icon": "",
       "featured": false,
       "notes": "",
@@ -143,7 +156,10 @@
       "repoPushedAt": "2026-11-30T13:03:57Z",
       "name": "C 客户管理平台",
       "createdAt": "2026-11-30T13:16:49.770Z",
-      "updatedAt": "2026-11-30T13:16:49.770Z"
+      "updatedAt": "2026-11-30T13:16:49.770Z",
+      "categories": [
+        "客户关系"
+      ]
     },
     {
       "id": "p_ad609045c3ae",
@@ -162,7 +178,7 @@
         "Web"
       ],
       "status": "live",
-      "cover": "",
+      "cover": "/covers/find-customer.jpg",
       "icon": "",
       "featured": false,
       "notes": "",
@@ -172,7 +188,10 @@
       "repoPushedAt": "2026-06-30T04:46:36Z",
       "name": "FindCustomer · 寻找客户平台",
       "createdAt": "2026-11-30T13:15:49.770Z",
-      "updatedAt": "2026-11-30T13:15:49.770Z"
+      "updatedAt": "2026-11-30T13:15:49.770Z",
+      "categories": [
+        "客户关系"
+      ]
     },
     {
       "id": "p_0ba49fde913c",
@@ -191,7 +210,7 @@
         "Web"
       ],
       "status": "live",
-      "cover": "",
+      "cover": "/covers/ai-for-beginner.jpg",
       "icon": "",
       "featured": false,
       "notes": "",
@@ -201,7 +220,10 @@
       "repoPushedAt": "2026-11-30T12:14:41Z",
       "name": "AI 小白课堂",
       "createdAt": "2026-11-30T13:17:49.770Z",
-      "updatedAt": "2026-11-30T13:17:49.770Z"
+      "updatedAt": "2026-11-30T13:17:49.770Z",
+      "categories": [
+        "教育培训"
+      ]
     },
     {
       "id": "p_98f1574576ee",
@@ -230,7 +252,10 @@
       "language": "",
       "repoPushedAt": "",
       "createdAt": "2026-11-24T13:12:02.942Z",
-      "updatedAt": "2026-11-24T13:12:02.950Z"
+      "updatedAt": "2026-11-24T13:12:02.950Z",
+      "categories": [
+        "DEMO"
+      ]
     },
     {
       "id": "p_9811e3060227",
@@ -258,7 +283,10 @@
       "language": "",
       "repoPushedAt": "",
       "createdAt": "2026-11-23T10:24:57.121Z",
-      "updatedAt": "2026-11-23T10:24:57.121Z"
+      "updatedAt": "2026-11-23T10:24:57.121Z",
+      "categories": [
+        "DEMO"
+      ]
     }
   ]
 }

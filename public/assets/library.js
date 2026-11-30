@@ -366,7 +366,7 @@
     $('#f-desc').value = p.description || '';
     $('#f-demo').value = p.demoUrl || '';
     $('#f-repo').value = p.repoUrl || '';
-    $('#f-category').value = p.category || '';
+    $('#f-category').value = (Array.isArray(p.categories) && p.categories.length ? p.categories : [p.category || '']).filter(Boolean).join('、');
     $('#f-status').value = p.status || 'live';
     $('#f-cover').value = p.cover || '';
     $('#f-tech').value = (p.tech || []).join(', ');
@@ -475,7 +475,7 @@
       demoUrl,
       repoUrl: $('#f-repo').value.trim(),
       isPrivate: $('#f-private').checked,
-      category: $('#f-category').value.trim() || '未分类',
+      categories: $('#f-category').value.split(/[,，、]/).map((s) => s.trim()).filter(Boolean),
       status: $('#f-status').value,
       cover: $('#f-cover').value.trim(),
       notes: $('#f-notes').value.trim(),
