@@ -1,7 +1,7 @@
 {
-  "version": 2,
-  "cleanUrls": true,
+  "framework": null,
   "outputDirectory": "public",
+  "cleanUrls": true,
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
   "functions": {
     "api/index.js": {
