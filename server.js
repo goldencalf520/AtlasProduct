@@ -44,6 +44,35 @@ app.use(express.static(PUBLIC_DIR, { extensions: ['html'] }));
 let store = { products: [] };
 let writeChain = Promise.resolve();
 
+/* 远程存储层：仅在配置了 Upstash 变量时启用（Serverless 环境，无本地磁盘不能持久化）
+   本地 / 容器 / Trae 部署不配置这些变量，自动走下面的文件存储，行为完全不变 */
+const REMOTE_URL = (process.env.UPSTASH_REDIS_REST_URL || '').replace(/\/$/, '');
+const REMOTE_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || '';
+const REMOTE_KEY = process.env.REMOTE_DATA_KEY || 'atlas:products';
+const useRemote = !!(REMOTE_URL && REMOTE_TOKEN);
+const REMOTE_TIMEOUT = 8000;
+
+async function remoteGet() {
+  const res = await fetch(`${REMOTE_URL}/get/${REMOTE_KEY}`, {
+    headers: { Authorization: `Bearer ${REMOTE_TOKEN}` },
+    signal: AbortSignal.timeout(REMOTE_TIMEOUT),
+  });
+  if (!res.ok) throw new Error(`远程读取失败 HTTP ${res.status}`);
+  const json = await res.json();
+  return json.result || null;
+}
+
+async function remoteSet(payload) {
+  const res = await fetch(`${REMOTE_URL}/set/${REMOTE_KEY}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${REMOTE_TOKEN}` },
+    body: payload,
+    signal: AbortSignal.timeout(REMOTE_TIMEOUT),
+  });
+  if (!res.ok) throw new Error(`远程写入失败 HTTP ${res.status}`);
+  return true;
+}
+
 function seedData() {
   const now = Date.now();
   const day = 86400000;
@@ -188,6 +217,22 @@ async function resolveStorage() {
 }
 
 async function initStore() {
+  if (useRemote) {
+    try {
+      const raw = await remoteGet();
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        store.products = Array.isArray(parsed.products) ? parsed.products : [];
+        return;
+      }
+    } catch (e) {
+      console.warn('[store] 远程读取失败，使用种子数据：', e.message);
+    }
+    store.products = (await readSeedData()) || seedData();
+    await persist();
+    return;
+  }
+
   await resolveStorage();
   try {
     const raw = await fsp.readFile(DATA_FILE, 'utf8');
@@ -210,6 +255,12 @@ async function readSeedData() {
 }
 
 function persist() {
+  if (useRemote) {
+    writeChain = writeChain
+      .then(() => remoteSet(JSON.stringify(store, null, 2)))
+      .catch((e) => console.error('[persist]', e.message));
+    return writeChain;
+  }
   writeChain = writeChain.then(async () => {
     const tmp = DATA_FILE + '.tmp';
     await fsp.writeFile(tmp, JSON.stringify(store, null, 2), 'utf8');
@@ -607,8 +658,8 @@ app.get('/api/health', (req, res) => {
     status: 'ready',
     products: store.products.length,
     uptime: Math.round(process.uptime()),
-    storage: storageMode,
-    ephemeral: storageMode === 'temp',
+    storage: useRemote ? 'remote' : storageMode,
+    ephemeral: !useRemote && storageMode === 'temp',
     node: process.version,
   });
 });
@@ -742,14 +793,31 @@ async function syncRepoData() {
   if (changed) await persist();
 }
 
-initStore().then(() => {
-  app.listen(PORT, HOST, () => {
-    console.log(`\n  产品管理器已启动  →  http://localhost:${PORT}\n`);
-    console.log(`  数据文件: ${DATA_FILE}${storageMode === 'temp' ? '（临时目录，重启后重置）' : ''}`);
-    console.log(`  已收录 ${store.products.length} 个产品\n`);
-    syncRepoData().then(() => console.log('  GitHub 数据同步完成\n'));
-  });
-}).catch((e) => {
-  console.error('启动失败：', e.message);
-  process.exit(1);
-});
+/* ------------------------------------------------------------------ */
+/* 启动：两种运行形态共用同一份代码                                     */
+/*  · 本地 / Docker / Trae：node server.js 是主模块 → 监听端口         */
+/*  · Serverless（Vercel）：api/index.js 里 require 本文件 → 只导出 app */
+/* ------------------------------------------------------------------ */
+app.ready = initStore();
+
+module.exports = app;
+
+if (require.main === module) {
+  app.ready
+    .then(() => {
+      app.listen(PORT, HOST, () => {
+        console.log(`\n  产品管理器已启动  →  http://localhost:${PORT}\n`);
+        if (useRemote) {
+          console.log(`  数据来源: 远程存储（${REMOTE_KEY}）`);
+        } else {
+          console.log(`  数据文件: ${DATA_FILE}${storageMode === 'temp' ? '（临时目录，重启后重置）' : ''}`);
+        }
+        console.log(`  已收录 ${store.products.length} 个产品\n`);
+        syncRepoData().then(() => console.log('  GitHub 数据同步完成\n'));
+      });
+    })
+    .catch((e) => {
+      console.error('启动失败：', e.message);
+      process.exit(1);
+    });
+}
