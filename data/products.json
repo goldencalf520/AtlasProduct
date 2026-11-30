@@ -512,6 +512,38 @@
       "repoPushedAt": "",
       "createdAt": "2026-11-30T16:17:38.076Z",
       "updatedAt": "2026-11-30T16:17:38.076Z"
+    },
+    {
+      "id": "p_a3dcfd419fe9",
+      "name": "商城-分销系统 · 平台后台",
+      "tagline": "七类角色一套系统，分销链路全部打通",
+      "description": "BIO-INNO 百医诺科技的商城分销系统后台：平台运营、商家、合伙人、销售、供应商、实验室、营养师七类角色各自登录进入对应工作台，首页为统一登录入口并内置各角色演示账号，后台业务模块仅平台运营可进入。",
+      "demoUrl": "https://malldistributionsystem.vercel.app/",
+      "repoUrl": "https://github.com/goldencalf520/MallDistributionSystem",
+      "isPrivate": false,
+      "category": "FDE产品",
+      "categories": [
+        "FDE产品"
+      ],
+      "tags": [
+        "商城分销",
+        "多角色权限",
+        "平台后台"
+      ],
+      "tech": [
+        "Web"
+      ],
+      "status": "live",
+      "cover": "/covers/malldistributionsystem.jpg",
+      "icon": "",
+      "featured": false,
+      "notes": "首页为登录页，附七类角色演示账号",
+      "stars": null,
+      "forks": null,
+      "language": "TypeScript",
+      "repoPushedAt": "",
+      "createdAt": "2026-11-30T16:36:33.349Z",
+      "updatedAt": "2026-11-30T16:36:33.349Z"
     }
   ],
   "categories": [
