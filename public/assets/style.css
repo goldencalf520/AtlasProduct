@@ -590,7 +590,7 @@ h2.section-title {
   font-family: var(--mono); background: rgba(255, 255, 255, 0.05);
   padding: 1px 6px; border-radius: 5px;
 }
-.sb-cats { display: flex; flex-direction: column; gap: 1px; overflow-y: auto; max-height: 34vh; }
+.sb-cats { display: flex; flex-direction: column; gap: 1px; overflow-y: auto; flex: 1 1 auto; min-height: 0; }
 .sb-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
 .sb-user { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; cursor: pointer; }
 .sb-user:hover { background: rgba(255, 255, 255, 0.04); }

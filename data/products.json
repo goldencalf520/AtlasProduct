@@ -544,6 +544,102 @@
       "repoPushedAt": "",
       "createdAt": "2026-11-30T16:36:33.349Z",
       "updatedAt": "2026-11-30T16:36:33.349Z"
+    },
+    {
+      "id": "p_2367ffedb727",
+      "name": "HotGit · 每日热门 GitHub 项目",
+      "tagline": "每天 10 个值得看开源项目",
+      "description": "每日自动整理 GitHub Trending 的今日热门 Top 10 项目，按今日热门、趋势、榜单、标签、文章、收藏等维度浏览，每条附中英文摘要、分类（如 deep-learning、inference-server、AI 代理）、星标数与 AI 解读，支持粘贴 GitHub 链接或关键词检索。",
+      "demoUrl": "https://hot-git.vercel.app/",
+      "repoUrl": "",
+      "isPrivate": false,
+      "category": "新闻资讯",
+      "categories": [
+        "新闻资讯"
+      ],
+      "tags": [
+        "GitHub",
+        "开源",
+        "每日榜单"
+      ],
+      "tech": [
+        "Web"
+      ],
+      "status": "live",
+      "cover": "/covers/hot-git.jpg",
+      "icon": "",
+      "featured": false,
+      "notes": "",
+      "stars": null,
+      "forks": null,
+      "language": "",
+      "repoPushedAt": "",
+      "createdAt": "2026-12-01T00:03:53.884Z",
+      "updatedAt": "2026-12-01T00:03:53.884Z"
+    },
+    {
+      "id": "p_394ce890f518",
+      "name": "WorldNews · AI 新闻情报工作台",
+      "tagline": "把全球新闻收成一个可追溯的情报库",
+      "description": "面向个人信息管理与情报分析的 AI 新闻汇总工作台：实时看板给出今日抓取量、可回溯区间、AI 高置信条目与重点关注条数，附今日情报简报、数据源健康度面板与按科技 / 财经等分类的资讯流，支持搜索与来源、关键词过滤。",
+      "demoUrl": "https://news-in-world.vercel.app/",
+      "repoUrl": "",
+      "isPrivate": false,
+      "category": "新闻资讯",
+      "categories": [
+        "新闻资讯"
+      ],
+      "tags": [
+        "新闻聚合",
+        "AI 情报",
+        "看板"
+      ],
+      "tech": [
+        "Web"
+      ],
+      "status": "live",
+      "cover": "/covers/news-in-world.jpg",
+      "icon": "",
+      "featured": false,
+      "notes": "",
+      "stars": null,
+      "forks": null,
+      "language": "",
+      "repoPushedAt": "",
+      "createdAt": "2026-12-01T00:03:53.885Z",
+      "updatedAt": "2026-12-01T00:03:53.885Z"
+    },
+    {
+      "id": "p_2dbfdbe2bf77",
+      "name": "生活黑客知识库",
+      "tagline": "私人知识库的 Web 视窗",
+      "description": "生活黑客（life hacking）主题的私人知识库，以 Web 视窗形式组织效率方法、工具技巧与实操笔记。站点设有口令，输入后才能查看内容。",
+      "demoUrl": "https://life-hacker-lib.vercel.app/",
+      "repoUrl": "",
+      "isPrivate": false,
+      "category": "生活黑客",
+      "categories": [
+        "生活黑客"
+      ],
+      "tags": [
+        "知识库",
+        "效率方法",
+        "口令访问"
+      ],
+      "tech": [
+        "Web"
+      ],
+      "status": "live",
+      "cover": "/covers/life-hacker-lib.jpg",
+      "icon": "",
+      "featured": false,
+      "notes": "需输入口令，封面为验证页合成",
+      "stars": null,
+      "forks": null,
+      "language": "",
+      "repoPushedAt": "",
+      "createdAt": "2026-12-01T00:03:53.885Z",
+      "updatedAt": "2026-12-01T00:03:53.885Z"
     }
   ],
   "categories": [
@@ -560,6 +656,8 @@
     "运维基建",
     "DEMO",
     "内容创作",
-    "知识库"
+    "知识库",
+    "新闻资讯",
+    "生活黑客"
   ]
 }
